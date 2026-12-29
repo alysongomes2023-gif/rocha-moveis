@@ -1,1 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROCHA MÓVEIS | Sua casa merece o melhor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#faf8f4;color:#30251d}
+header{background:#593b29;color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0}
+nav{background:#eadfce;padding:13px;text-align:center}
+nav a{color:#493322;text-decoration:none;margin:0 10px;font-weight:bold}
+.hero{text-align:center;padding:42px 15px;background:#eee3d4}
+.hero h2{font-size:30px;margin:0 0 12px}
+.hero p{font-size:17px}
+.container{max-width:1100px;margin:auto;padding:25px 15px}
+h2{text-align:center}
+.produtos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.produto{background:white;border-radius:12px;padding:20px;text-align:center;box-shadow:0 2px 10px #00000012}
+.produto .foto{height:110px;display:flex;align-items:center;justify-content:center;font-size:65px;background:#f3eee7;border-radius:8px}
+.produto h3{min-height:42px}
+.antigo{text-decoration:line-through;color:#888}
+.preco{font-size:25px;font-weight:bold;color:#287345}
+button{background:#25834b;color:white;border:0;border-radius:7px;padding:13px 18px;font-size:15px;font-weight:bold;width:100%;cursor:pointer}
+.info{text-align:center;padding:30px;background:#eee3d4;margin-top:30px}
+footer{background:#593b29;color:white;text-align:center;padding:25px}
+footer a{color:white}
+</style>
+</head>
+<body>
 
+<header>
+<h1>ROCHA MÓVEIS</h1>
+<p>Qualidade, economia e conforto para sua casa!</p>
+</header>
+
+<nav>
+<a href="#inicio">Início</a>
+<a href="#produtos">Produtos</a>
+<a href="#contato">Contato</a>
+</nav>
+
+<section class="hero" id="inicio">
+<h2>Sua casa merece o melhor!</h2>
+<p>Ofertas especiais para você economizar.</p>
+<p>Compre com facilidade pelo WhatsApp.</p>
+</section>
+
+<main class="container" id="produtos">
+<h2>🔥 Nossas ofertas</h2>
+<div class="produtos" id="lista"></div>
+</main>
+
+<section class="info">
+<h2>Por que comprar na ROCHA MÓVEIS?</h2>
+<p>✓ Ofertas especiais</p>
+<p>✓ Atendimento pelo WhatsApp</p>
+<p>✓ Facilidade para fazer seu pedido</p>
+</section>
+
+<footer id="contato">
+<h2>ROCHA MÓVEIS</h2>
+<p>Fale conosco e faça seu pedido!</p>
+<p><a href="https://wa.me/5588997203294">WhatsApp: (88) 99720-3294</a></p>
+<p>© ROCHA MÓVEIS - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+const produtos = [
+["Armário de cozinha - Modelo 1",520,280,"🗄️"],
+["Armário de cozinha - Modelo 2",520,280,"🗄️"],
+["Armário de cozinha - Modelo 3",520,280,"🗄️"],
+["Ventilador",118,49,"🌀"],
+["Air fryer",180,99,"🍟"],
+["Penteadeira",555,249,"🪞"],
+["Fogão",228,199,"🔥"],
+["Micro-ondas",300,180,""],
+["Televisão 32 polegadas",800,580,"📺"],
+["Televisão 40 polegadas",990,720,"📺"],
+["Mesa com 6 cadeiras",400,200,"🪑"]
+];
+
+const lista=document.getElementById("lista");
+produtos.forEach(p=>{
+const mensagem=encodeURIComponent(
+"Olá! Tenho interesse em comprar: "+p[0]+
+". Preço promocional: R$ "+p[2].toFixed(2).replace(".",",")
+);
+lista.innerHTML+=`
+<article class="produto">
+<div class="foto">${p[3]||"📦"}</div>
+<h3>${p[0]}</h3>
+<p class="antigo">De R$ ${p[1].toFixed(2).replace(".",",")}</p>
+<p class="preco">Por R$ ${p[2].toFixed(2).replace(".",",")}</p>
+<button onclick="window.open('https://wa.me/5588997203294?text=${mensagem}','_blank')">
+Pedir pelo WhatsApp
+</button>
+</article>`;
+});
+</script>
+
+</body>
+</html>
